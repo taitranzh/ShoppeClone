@@ -83,7 +83,7 @@ export default function NavHeader() {
               <Link to={path.profile} className='block py-3 px-4  bg-white hover:text-cyan-500 w-full text-left'>
                 Tài khoản của tôi
               </Link>
-              <Link to='/' className='block py-3 px-4  bg-white hover:text-cyan-500 w-full text-left'>
+              <Link to={path.cart} className='block py-3 px-4  bg-white hover:text-cyan-500 w-full text-left'>
                 Đơn mua
               </Link>
               <button onClick={handleLogout} className='block py-3 px-4  bg-white hover:text-cyan-500 w-full text-left'>

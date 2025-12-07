@@ -6,7 +6,6 @@ import Button from '~/components/Button'
 import QuantityController from '~/components/QuantityController'
 import path from '~/constants/path'
 import { purchaseStatus } from '~/constants/purchase'
-import { Purchase } from '~/types/purchase.type'
 import { formatCurrency, generateNameId } from '~/utils/utils'
 import { produce } from 'immer'
 import keyBy from 'lodash/keyBy'
@@ -240,18 +239,22 @@ export default function Cart() {
                                 max={purchase.product.quantity}
                                 value={purchase.buy_count}
                                 classNameWrapper='flex items-center'
-                                onIncrease={(value) => handleQuantity(index, value, value <= purchase.product.quantity)}
-                                onDecrease={(value) => handleQuantity(index, value, value >= 1)}
+                                onIncrease={(value) => {
+                                  handleQuantity(index, value, value <= purchase.product.quantity)
+                                }}
+                                onDecrease={(value) => {
+                                  handleQuantity(index, value, value >= 1)
+                                }}
                                 onType={handleTypeQuantity(index)}
-                                onFocusOut={(value) =>
+                                onFocusOut={(value) => {
                                   handleQuantity(
                                     index,
                                     value,
                                     value >= 1 &&
                                       value <= purchase.product.quantity &&
-                                      value !== (purchasesInCart as Purchase[])[index].buy_count
+                                      value !== purchasesInCart![index].buy_count
                                   )
-                                }
+                                }}
                                 disabled={purchase.disabled}
                               />
                             </div>

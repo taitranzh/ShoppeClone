@@ -131,14 +131,7 @@ export default function ProductDetail() {
     <div className='bg-gray-200 py-6'>
       <Helmet>
         <title>{product.name} | Shopee Clone</title>
-        <meta
-          name='description'
-          content={convert(product.description, {
-            limits: {
-              maxInputLength: 150
-            }
-          })}
-        />
+        <meta name='description' content={product.description.slice(0, 150)} />
       </Helmet>
       <div className='container'>
         <div className='bg-white p-4 shadow'>
@@ -227,7 +220,7 @@ export default function ProductDetail() {
                 </div>
               </div>
               <div className='mt-8 flex items-center'>
-                <div className='capitalize text-gray-500'>Số lượng</div>
+                <div className='capitalize text-gray-500 mr-6'>Số lượng</div>
                 <QuantityController
                   value={buyCount}
                   onDecrease={handleBuyCount}
@@ -296,7 +289,7 @@ export default function ProductDetail() {
       </div>
       <div className='mt8'>
         <div className='container'>
-          <div className='uppercase text-gray-400'>CÓ THỂ BẠN CŨNG THÍCH</div>
+          <div className='uppercase text-gray-400 mt-4'>CÓ THỂ BẠN CŨNG THÍCH</div>
           {productData && (
             <div className='mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'>
               {productData.data.data.products.map((product) => (
