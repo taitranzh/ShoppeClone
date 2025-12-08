@@ -14,7 +14,6 @@ import { purchaseStatus } from '~/constants/purchase'
 import path from '~/constants/path'
 import { useTranslation } from 'react-i18next'
 import { Helmet } from 'react-helmet-async'
-import { convert } from 'html-to-text'
 
 export default function ProductDetail() {
   const { t } = useTranslation(['product'])
